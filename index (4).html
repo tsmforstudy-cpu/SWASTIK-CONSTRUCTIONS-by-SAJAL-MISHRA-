@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Swastik Constructions | Prayagraj</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --bg2: #141414;
+      --bg3: #1a1a1a;
+      --gold: #c9a84c;
+      --gold-light: #e6c46a;
+      --gold-dim: rgba(201,168,76,0.15);
+      --text: #f0ece3;
+      --text-muted: #8a8278;
+      --border: rgba(201,168,76,0.2);
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(13,13,13,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo .swastik-icon {
+      width: 52px;
+      height: 52px;
+      mix-blend-mode: screen;
+      filter: invert(1) brightness(2);
+      border-radius: 0 !important;
+      background: transparent !important;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .nav-logo-text span:first-child {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      font-weight: 800;
+    }
+
+    .nav-logo-text span:last-child {
+      font-size: 0.55rem;
+      color: var(--text-muted);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--gold);
+      color: #0d0d0d !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+      font-weight: 600 !important;
+      transition: background 0.3s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-light) !important; color: #0d0d0d !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0 5%;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(201,168,76,0.04) 0%, transparent 50%),
+        linear-gradient(to bottom, transparent 60%, #0d0d0d 100%);
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+      animation: gridScroll 20s linear infinite;
+    }
+
+    @keyframes gridScroll {
+      from { background-position: 0 0; }
+      to { background-position: 60px 60px; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.2s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-title .gold { color: var(--gold); }
+
+    .hero-title .line2 {
+      display: block;
+      font-size: clamp(1.8rem, 4vw, 3.5rem);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .hero-tagline {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      line-height: 1.7;
+      animation: fadeUp 0.8s 0.4s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-tagline strong { color: var(--gold); font-weight: 500; }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.8s 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .stat { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      animation: fadeUp 0.8s 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0d0d0d;
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      padding: 0.9rem 2rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.3s, color 0.3s, transform 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .hero-right {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42%;
+      aspect-ratio: 4/5;
+      z-index: 1;
+      animation: fadeRight 1s 0.3s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-img-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg3);
+    }
+
+    .hero-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+    }
+
+    .hero-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+      color: var(--text-muted);
+    }
+
+    .hero-img-placeholder svg { opacity: 0.3; }
+
+    .hero-img-frame::before {
+      content: 'EST. 2007';
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 3px;
+      z-index: 2;
+    }
+
+    .hero-img-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,13,13,0.6) 0%, transparent 60%);
+    }
+
+    .corner-accent {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .corner-accent.tl { top: -8px; left: -8px; border-width: 2px 0 0 2px; }
+    .corner-accent.br { bottom: -8px; right: -8px; border-width: 0 2px 2px 0; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeRight {
+      from { opacity: 0; transform: translateX(40px) translateY(-50%); }
+      to { opacity: 1; transform: translateX(0) translateY(-50%); }
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 7rem 5%; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 30px; height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.5rem 0;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-box {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .about-img-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+
+    .about-floating-card {
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      background: var(--gold);
+      color: #0d0d0d;
+      padding: 1.5rem;
+      width: 180px;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .about-floating-card .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .about-floating-card .label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .about-text p strong { color: var(--text); }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+
+    .about-tag {
+      border: 1px solid var(--border);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .registered-note {
+      margin-top: 2rem;
+      padding: 1rem 1.5rem;
+      border-left: 3px solid var(--gold);
+      background: var(--gold-dim);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .registered-note strong { color: var(--gold); }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg); }
+
+    .services-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 4rem;
+    }
+
+    .services-header .section-label { justify-content: center; }
+    .services-header .section-label::before { display: none; }
+    .services-header .section-divider { margin: 1.5rem auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .service-card {
+      background: var(--bg2);
+      padding: 2.5rem 2rem;
+      transition: background 0.3s;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.4s ease;
+    }
+
+    .service-card:hover::before { width: 100%; }
+    .service-card:hover { background: var(--bg3); }
+
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: var(--text);
+    }
+
+    .service-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .service-num {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: rgba(201,168,76,0.07);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* ── PROJECTS ── */
+    #projects {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+
+    .projects-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .projects-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .project-card.featured {
+      grid-column: span 2;
+    }
+
+    .project-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #1e1e1e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card.featured .project-img { aspect-ratio: 16/7; }
+
+    .project-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .project-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.4;
+    }
+
+    .project-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,13,13,0.8) 0%, transparent 60%);
+    }
+
+    .project-type-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: rgba(13,13,13,0.85);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .project-info { padding: 1.5rem; }
+    .project-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .project-meta-row {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .project-meta-item span:first-child {
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .project-meta-item span:last-child {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .ongoing-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.15);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info .section-title { margin-bottom: 0.5rem; }
+
+    .contact-intro {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+
+    .contact-icon-box {
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      background: var(--bg2);
+    }
+
+    .contact-item-text span:first-child {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item-text a, .contact-item-text p {
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .contact-item-text a:hover { color: var(--gold); }
+
+    .contact-areas {
+      margin-top: 2.5rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg2);
+    }
+
+    .contact-areas h4 {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .area-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .area-chip {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact Form */
+    .contact-form {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2.5rem;
+    }
+
+    .contact-form h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-form p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea { height: 110px; resize: vertical; }
+
+    .form-group select option { background: var(--bg3); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--gold);
+      color: #0d0d0d;
+      border: none;
+      padding: 1rem;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.3s;
+    }
+
+    .form-submit:hover { background: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080808;
+      border-top: 1px solid var(--border);
+      padding: 3rem 5% 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .footer-logo .swastik-icon {
+      width: 60px;
+      height: 60px;
+      mix-blend-mode: screen;
+      filter: invert(1) brightness(2);
+      border-radius: 0 !important;
+      background: transparent !important;
+    }
+
+    .footer-logo .nav-logo-text span:first-child {
+      font-size: 1.3rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom .gold { color: var(--gold); }
+
+    /* ── HAMBURGER MOBILE ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--text-muted);
+      transition: all 0.3s;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero-right { width: 40%; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-card.featured { grid-column: span 2; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 5%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-right { display: none; }
+      .hero-content { max-width: 100%; }
+      .hero-stats { gap: 2rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-floating-card { right: 0; bottom: -1.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-column: span 1; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  
+    /* ── PROJECT IMG PLACEHOLDER STYLING ── */
+    .project-img {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 50%, #1a1a1a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(45deg, transparent 48%, rgba(201,168,76,0.03) 50%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(201,168,76,0.03) 50%, transparent 52%);
+      background-size: 20px 20px;
+      opacity: 0.5;
+    }
+
+    .project-img::after {
+      content: '🏗️';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.5rem;
+      opacity: 0.15;
+      filter: grayscale(100%);
+    }
+
+    /* ── GALLERY BUTTON STYLING ── */
+    .gallery-btn {
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(201,168,76,0.2);
+    }
+
+    .gallery-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(201,168,76,0.35);
+    }
+
+    .gallery-cta-wrapper {
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+    }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      
+      <div class="nav-logo-text">
+        <span>SWASTIK CONSTRUCTIONS</span>
+        <span>Est. 2007 · Prayagraj</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMobileMenu(this)">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Government Certified Contractor · Prayagraj</div>
+      <h1 class="hero-title">
+        <span class="gold">SWASTIK</span><br/>
+        CONSTRUCTIONS
+        <span class="line2">Where Trust Meets Structure.</span>
+      </h1>
+      <p class="hero-tagline">
+        <strong>Trusted by the Government. Built for Generations.</strong><br/>
+        From railway stations to medical colleges — we build India's public infrastructure with precision, pride, and purpose.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">50+</span>
+          <span class="stat-label">Projects Done</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">20</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4+</span>
+          <span class="stat-label">Cities Served</span>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View Our Work</a>
+        <a href="#contact" class="btn-outline">Get a Quote</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="corner-accent tl"></div>
+      <div class="corner-accent br"></div>
+      <div class="hero-img-frame">
+        <div class="hero-img-placeholder">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1">
+            <rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+          </svg>
+          <span style="font-size:0.7rem;letter-spacing:2px;text-transform:uppercase">Add Your Photo Here</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-box">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:1rem;opacity:0.35">
+            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span style="font-size:0.7rem;letter-spacing:2px;color:#8a8278">ADD FIRM PHOTO</span>
+          </div>
+        </div>
+        <div class="about-floating-card">
+          <div class="num">50+</div>
+          <div class="label">Govt. Projects Completed</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">Two Decades of Building<br/>Public Trust</h2>
+        <div class="section-divider"></div>
+        <p>
+          <strong>Swastik Constructions</strong> is a Prayagraj-based government-certified construction firm with over <strong>20 years of hands-on experience</strong> in executing public infrastructure projects across Uttar Pradesh.
+        </p>
+        <p>
+          Since our founding in 2007, we have successfully delivered <strong>50+ projects</strong> for central and state government bodies — including Indian Railways, PWD, and medical institutions — earning a reputation for quality, timely delivery, and transparent execution.
+        </p>
+        <p>
+          We have now expanded to accept <strong>private construction projects</strong> including villas, duplexes, banquet halls, and commercial properties — bringing the same government-grade quality to your doorstep.
+        </p>
+        <div class="registered-note">
+          <strong>Government Registration:</strong> Registered as <strong>M/s ASHOK KUMAR MISHRA</strong> — a licensed contractor empanelled for central & state government bids.
+        </div>
+        <div class="about-tags">
+          <span class="about-tag">🏛️ Govt. Contractor</span>
+          <span class="about-tag">🚉 Railway Works</span>
+          <span class="about-tag">🏥 Medical Institutions</span>
+          <span class="about-tag">🏫 Educational Buildings</span>
+          <span class="about-tag">🛣️ Road Construction</span>
+          <span class="about-tag">🏠 Private Construction</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-header reveal">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+      <div class="section-divider"></div>
+      <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.8;max-width:500px;margin:0 auto">
+        From government tenders to private builds — we handle construction at every scale with the same commitment to excellence.
+      </p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <span class="service-icon">🚉</span>
+        <div class="service-title">Railway Station Construction & Maintenance</div>
+        <p class="service-desc">New construction, renovation, and ongoing maintenance of railway stations and infrastructure for Indian Railways across multiple zones.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <span class="service-icon">🏥</span>
+        <div class="service-title">Medical Institution Works</div>
+        <p class="service-desc">Construction and maintenance contracts for government hospitals and medical colleges, including MNNMC Prayagraj and 30-bedded health facilities.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <span class="service-icon">🏫</span>
+        <div class="service-title">Government School Buildings (GGIC)</div>
+        <p class="service-desc">New classrooms, blocks, and infrastructure for Government Girls Inter Colleges across Prayagraj district under state education schemes.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">04</span>
+        <span class="service-icon">🏘️</span>
+        <div class="service-title">Government Quarters & Colonies</div>
+        <p class="service-desc">Construction and maintenance of residential quarters for government employees, including Railway colonies and staff housing in Kanpur.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">05</span>
+        <span class="service-icon">🌿</span>
+        <div class="service-title">Ayush Kendra & Health Clinics</div>
+        <p class="service-desc">Civil works for Ayush Kendra clinics spread across Prayagraj district as part of government health infrastructure development.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">06</span>
+        <span class="service-icon">🛣️</span>
+        <div class="service-title">Road Construction</div>
+        <p class="service-desc">Construction and repair of roads under government infrastructure schemes, including National Highway adjacent projects and urban connectivity.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">07</span>
+        <span class="service-icon">🏡</span>
+        <div class="service-title">Private Villas & Duplexes</div>
+        <p class="service-desc">Premium private residential construction — villas, duplexes, and custom homes — built with the quality standards of government-grade execution.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">08</span>
+        <span class="service-icon">🎪</span>
+        <div class="service-title">Commercial & Banquet Projects</div>
+        <p class="service-desc">Large-scale commercial constructions including banquet halls, godowns, and commercial complexes on highways and urban commercial zones.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="projects-header reveal">
+      <div>
+        <div class="section-label">Our Track Record</div>
+        <h2 class="section-title">Past Completed Projects</h2>
+      </div>
+      <div class="projects-meta">50+ Projects · 2007 — Present</div>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card featured reveal">
+        <div class="project-img">
+          
+          <div class="project-img-overlay"></div>
+          <span class="project-type-badge">Healthcare</span>
+        </div>
+        <div class="project-info">
+          <h3>30-Bedded Government Hospital — Kotwa Bani</h3>
+          <p>Full civil construction of a 30-bedded public hospital facility at Kotwa Bani, Prayagraj district. Includes OPD blocks, ward buildings, and ancillary structures delivered under government healthcare expansion scheme.</p>
+          <div class="project-meta-row">
+            <div class="project-meta-item"><span>Location</span><span>Kotwa Bani, Prayagraj</span></div>
+            <div class="project-meta-item"><span>Client</span><span>Govt. of Uttar Pradesh</span></div>
+            <div class="project-meta-item"><span>Type</span><span>New Construction</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img">
+          
+          <div class="project-img-overlay"></div>
+          <span class="project-type-badge">Medical</span>
+        </div>
+        <div class="project-info">
+          <h3>Motilal Nehru Medical College — 2-Year Maintenance Contract</h3>
+          <p>Comprehensive civil maintenance contract for MNNMC Prayagraj, covering building upkeep, civil repairs, and infrastructure management.</p>
+          <div class="project-meta-row">
+            <div class="project-meta-item"><span>Location</span><span>Prayagraj</span></div>
+            <div class="project-meta-item"><span>Duration</span><span>2 Years</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img">
+          
+          <div class="project-img-overlay"></div>
+          <span class="project-type-badge">Railways</span>
+        </div>
+        <div class="project-info">
+          <h3>Railway Stations — Multi-Location Works</h3>
+          <p>Construction, renovation & maintenance at Mirzapur, Unchdeeh, Kanpur, Vindhyachal, Prayagraj Chheoki & Naini Junction stations for Indian Railways.</p>
+          <div class="project-meta-row">
+            <div class="project-meta-item"><span>Stations</span><span>6 Locations</span></div>
+            <div class="project-meta-item"><span>Client</span><span>Indian Railways</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img">
+          
+          <div class="project-img-overlay"></div>
+          <span class="project-type-badge">Education</span>
+        </div>
+        <div class="project-info">
+          <h3>Multiple GGIC School Buildings — Prayagraj</h3>
+          <p>Construction of new blocks, classrooms, and facilities for Government Girls Inter Colleges across Prayagraj district under state education infrastructure scheme.</p>
+          <div class="project-meta-row">
+            <div class="project-meta-item"><span>Location</span><span>Prayagraj District</span></div>
+            <div class="project-meta-item"><span>Client</span><span>UP Govt.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img">
+          
+          <div class="project-img-overlay"></div>
+          <span class="project-type-badge">Healthcare</span>
+        </div>
+        <div class="project-info">
+          <h3>Ayush Kendra Clinics — Prayagraj District</h3>
+          <p>Civil construction of multiple Ayush Kendra health clinics across Prayagraj district as part of the national AYUSH health infrastructure rollout.</p>
+          <div class="project-meta-row">
+            <div class="project-meta-item"><span>Scope</span><span>District-wide</span></div>
+            <div class="project-meta-item"><span>Type</span><span>Multi-site</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img">
+          
+          <div class="project-img-overlay"></div>
+          <span class="project-type-badge">Railways</span>
+        </div>
+        <div class="project-info">
+          <h3>Railway Colonies & Hospitals — Kanpur</h3>
+          <p>Maintenance and civil works at Railway residential colonies and Railway Hospital campuses in Kanpur for the Northern Railway division.</p>
+          <div class="project-meta-row">
+            <div class="project-meta-item"><span>Location</span><span>Kanpur</span></div>
+            <div class="project-meta-item"><span>Client</span><span>Northern Railway</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img">
+          
+          <div class="project-img-overlay"></div>
+          <span class="project-type-badge">Private</span>
+        </div>
+        <div class="project-info">
+          <h3>Luxury Villa — Naini, Prayagraj</h3>
+          <p>Design and construction of a premium private villa in the Naini area, Prayagraj — our first flagship private residential project.</p>
+          <div class="project-meta-row">
+            <div class="project-meta-item"><span>Location</span><span>Naini, Prayagraj</span></div>
+            <div class="project-meta-item"><span>Type</span><span>Private Residential</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img">
+          
+          <div class="project-img-overlay"></div>
+          <span class="project-type-badge">Private</span>
+        </div>
+        <div class="project-info">
+          <h3>5 Duplexes — Naini Area, Prayagraj</h3>
+          <p>Construction of five individual duplex residential units in the Naini locality — delivered with quality finishes and modern planning.</p>
+          <div class="project-meta-row">
+            <div class="project-meta-item"><span>Location</span><span>Naini, Prayagraj</span></div>
+            <div class="project-meta-item"><span>Units</span><span>5 Duplexes</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img">
+          
+          <div class="project-img-overlay"></div>
+          <span class="project-type-badge">Commercial</span>
+        </div>
+        <div class="project-info">
+          <h3>Godowns & Dhabas — NH-35</h3>
+          <p>Commercial development along National Highway 35 — includes a large storage godown and multiple dhaba outlets built for a commercial client.</p>
+          <div class="project-meta-row">
+            <div class="project-meta-item"><span>Location</span><span>NH-35 Corridor</span></div>
+            <div class="project-meta-item"><span>Type</span><span>Commercial</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img">
+          
+          <div class="project-img-overlay"></div>
+          <span class="project-type-badge">Sports · Government</span>
+        </div>
+        <div class="project-info">
+          <h3>UP Police Stadium — Uttar Pradesh</h3>
+          <p>Civil construction of a fully functional stadium for the Uttar Pradesh Police department, supporting athletic training and sports activities for police personnel across the state.</p>
+          <div class="project-meta-row">
+            <div class="project-meta-item"><span>Client</span><span>UP Police / Govt. of UP</span></div>
+            <div class="project-meta-item"><span>Type</span><span>Sports Infrastructure</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img">
+          
+          <div class="project-img-overlay"></div>
+          <span class="project-type-badge">Manufacturing</span>
+        </div>
+        <div class="project-info">
+          <h3>Cement Pavement Bricks — Koraon, Prayagraj</h3>
+          <p>In-house manufacturing of high-quality cement pavement bricks at our production unit in Koraon, Prayagraj — supplying durable interlocking and paving solutions for roads, walkways, and public infrastructure projects.</p>
+          <div class="project-meta-row">
+            <div class="project-meta-item"><span>Location</span><span>Koraon, Prayagraj</span></div>
+            <div class="project-meta-item"><span>Type</span><span>Manufacturing Unit</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card featured reveal">
+        <div class="project-img">
+          
+          <div class="project-img-overlay"></div>
+          <span class="project-type-badge">Commercial · Ongoing</span>
+        </div>
+        <div class="project-info">
+          <h3>Industry-Scale Banquet Hall — Prayagraj</h3>
+          <p>Currently under construction — a large-scale banquet hall designed for commercial events at an industrial scale. Premium finish, modern structural design, and large capacity event space.</p>
+          <div class="ongoing-badge">🔨 Currently Under Construction</div>
+          <div class="project-meta-row">
+            <div class="project-meta-item"><span>Location</span><span>Prayagraj</span></div>
+            <div class="project-meta-item"><span>Scale</span><span>Industry-Level</span></div>
+            <div class="project-meta-item"><span>Status</span><span>In Progress</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VIEW PROJECT GALLERY BUTTON -->
+    <div class="gallery-cta-wrapper reveal" style="text-align:center;margin-top:3rem;">
+      <a href="https://photos.app.goo.gl/FGtnM2VeXXpeHDqA9" target="_blank" rel="noopener" class="btn-primary gallery-btn" style="display:inline-flex;align-items:center;gap:0.75rem;padding:1rem 2.5rem;font-size:0.9rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        VIEW PROJECT GALLERY
+      </a>
+      <p style="color:var(--text-muted);font-size:0.8rem;margin-top:0.75rem;">See all our completed projects on Google Photos</p>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="section-label">Reach Out</div>
+        <h2 class="section-title">Let's Build<br/>Something Great</h2>
+        <div class="section-divider"></div>
+        <p class="contact-intro">
+          Whether you're a government body looking for a trusted contractor, or a private client planning your dream home — we'd love to discuss your project. Reach out and let's get to work.
+        </p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon-box">✉️</div>
+            <div class="contact-item-text">
+              <span>Email</span>
+              <a href="mailto:reachswastikconstructions@gmail.com">reachswastikconstructions@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-box">📍</div>
+            <div class="contact-item-text">
+              <span>Headquarters</span>
+              <p>Prayagraj, Uttar Pradesh</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-box">🏛️</div>
+            <div class="contact-item-text">
+              <span>Registered As</span>
+              <p>M/s Ashok Kumar Mishra</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-areas" style="margin-bottom:1.5rem">
+          <h4>Follow Us On Social Media</h4>
+          <div style="display:flex;gap:1rem;margin-top:0.8rem;">
+            <a href="https://www.instagram.com/swastikconstructsforu?igsh=MWRpamFhMWR2Mm9wYg==" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:0.6rem;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);padding:0.55rem 1.1rem;border-radius:6px;text-decoration:none;font-size:0.82rem;font-weight:600;color:#fff;transition:opacity 0.3s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              Instagram
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61586465112763" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:0.6rem;background:#1877f2;padding:0.55rem 1.1rem;border-radius:6px;text-decoration:none;font-size:0.82rem;font-weight:600;color:#fff;transition:opacity 0.3s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </a>
+          </div>
+        </div>
+        <div class="contact-areas">
+          <h4>Areas of Operation</h4>
+          <div class="area-chips">
+            <span class="area-chip">📍 Prayagraj</span>
+            <span class="area-chip">📍 Kanpur</span>
+            <span class="area-chip">📍 Mirzapur</span>
+            <span class="area-chip">📍 Fatehpur</span>
+            <span class="area-chip">📍 Vindhyachal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <h3>Send Us a Message</h3>
+        <p>Fill out the form and our team will get back to you within 24 hours.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Full Name"/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="yourname@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Project Type</label>
+          <select>
+            <option value="" disabled selected>Select project type</option>
+            <option>Government / Tender Project</option>
+            <option>Private Villa / Home</option>
+            <option>Duplex / Apartment</option>
+            <option>Commercial Property</option>
+            <option>Banquet Hall / Event Space</option>
+            <option>Road / Infrastructure</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Location</label>
+          <input type="text" placeholder="City / District"/>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Project</label>
+          <textarea placeholder="Brief description of your requirements..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Send Enquiry &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo nav-logo">
+        
+        <div class="nav-logo-text">
+          <span>SWASTIK CONSTRUCTIONS</span>
+          <span>Trusted by the Nation. Built for Generations.</span>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span class="gold">Swastik Constructions</span>. All rights reserved. | Reg: M/s Ashok Kumar Mishra</p>
+      <div style="display:flex;gap:0.8rem;align-items:center;">
+        <a href="https://www.instagram.com/swastikconstructsforu?igsh=MWRpamFhMWR2Mm9wYg==" target="_blank" rel="noopener" title="Instagram" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);opacity:0.85;transition:opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61586465112763" target="_blank" rel="noopener" title="Facebook" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#1877f2;opacity:0.85;transition:opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Nav scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      nav.style.boxShadow = window.scrollY > 50
+        ? '0 4px 30px rgba(0,0,0,0.5)'
+        : 'none';
+    });
+
+    // Mobile menu
+    function toggleMobileMenu(btn) {
+      const links = document.querySelector('.nav-links');
+      links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.top = '70px';
+      links.style.left = '0';
+      links.style.right = '0';
+      links.style.background = 'rgba(13,13,13,0.97)';
+      links.style.padding = '1.5rem 5%';
+      links.style.borderBottom = '1px solid rgba(201,168,76,0.2)';
+      links.style.gap = '1.2rem';
+    }
+
+    // Form submit
+    function handleSubmit() {
+      
+      const btn = document.querySelector('.form-submit');
+      btn.textContent = 'Sending...';
+      setTimeout(() => {
+        alert('Thank you for your enquiry! We will get back to you within 24 hours.');
+        btn.textContent = 'Send Enquiry →';
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
